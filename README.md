@@ -8,6 +8,18 @@ If finitely many left cosets partition a group and at least two cosets occur, mu
 
 **The general almost simple case is conditional in Lean.** The proof of `AnalyticBounds.almost_simple_satisfies_HS` takes two explicit inputs through [`ClassicalCFSGAnalyticBounds`](AnalyticBounds.lean). One describes the possible quotients by the simple normal subgroup. The other supplies subgroup-index and divisor-sum estimates, with a separate alternative for the alternating group on six letters. Proving this record for every finite almost simple group remains outside the Lean development.
 
+<!-- mathematical-illustration -->
+## Can a coset partition of 720 permutations avoid every tie?
+
+Group the permutations by where they send $1$. Each of the six piles is a coset, a translate of the subgroup fixing $1$. Now gather every even permutation into a single pile. Each pile of odd permutations left behind is still a coset, this time of the even permutations fixing $1$. The sizes have changed, but six piles still tie at $60$ each.
+
+A coset of size $60$ has index $720/60=12$. The Herzog–Schönheim conjecture predicts a repeated index in every partition into two or more cosets. The paper counts how much of each row a coset can occupy. Lean proves the conjecture for groups with a normal subgroup isomorphic to $A_6$ and quotient order dividing four, which covers this example. The general almost simple case requires additional classification and index estimates.
+
+![All 720 permutations in six columns of 120 split into one row of 360 even permutations and six blocks of 60 odd permutations.](docs/intuition/motion.gif)
+
+Each dot represents one permutation of six letters, and the two completed partitions illustrate how the quotient by $A_6$ separates even and odd permutations. [Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## The reduction
 
 Let $N$ be a normal subgroup of a finite group $G$ and let $m$ be its index. Assume the answer to the question is positive for $G/N$. List the distinct indices of proper subgroups of $N$ in a finite set $D$. It suffices to check the following inequality for every integer $r$ from $1$ to $m$.
